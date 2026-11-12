@@ -53,6 +53,9 @@ class LoginManager extends StaticRegister
         $this->get('/login/captcha', $this->map('index', 'captcha'));
         $this->post('/login', $this->map('index', 'login'));
         $this->get('/login/logout', $this->map('index', 'logout'));
+        $this->get('/login/preview/config', $this->map('preview', 'config'));
+        $this->post('/login/preview/switch', $this->map('preview', 'switchRole'));
+        $this->post('/login/preview/exit', $this->map('preview', 'exitPreview'));
         $this->get('/login/callback', $this->map('index', 'callback'));
 
         $this->get('/login/pwd/config', $this->map('pwd', 'config'));
@@ -155,6 +158,7 @@ class LoginManager extends StaticRegister
             }
 
             $record = RecordDao::getInstance()->add($user->id);
+            RolePreview::clear();
             Session::getInstance()->set('__record', $record);
             Logger::info('User login successful', [
                 'userId' => $user->id,

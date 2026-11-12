@@ -61,6 +61,18 @@ class UserModel extends Model
      */
     public int $role = 0;
 
+    private ?RoleModel $previewRole = null;
+
+    public function setPreviewRole(RoleModel $role): void
+    {
+        $this->previewRole = $role;
+    }
+
+    public function isRolePreview(): bool
+    {
+        return $this->previewRole !== null;
+    }
+
     /**
      * 获取模型的唯一字段
      *
@@ -120,6 +132,11 @@ class UserModel extends Model
      * @return RoleModel 角色模型对象
      */
     public function role(): RoleModel
+    {
+        return $this->previewRole ?? $this->realRole();
+    }
+
+    public function realRole(): RoleModel
     {
         $role = RoleDao::getInstance()->id($this->role);
         if (empty($role)) {
