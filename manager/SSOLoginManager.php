@@ -174,6 +174,7 @@ class SSOLoginManager extends BaseLoginManager
             ]);
             $user->display_name = $info[LoginConfig::getInstance()->ssoDisplayNameField] ?? $username;
             $user->avatar = $info[LoginConfig::getInstance()->ssoAvatarField] ?? $user->avatar;
+            $user->email = $info['email'] ?? $user->email;
             UserDao::getInstance()->updateModel($user);
             return $user;
         }
@@ -194,6 +195,7 @@ class SSOLoginManager extends BaseLoginManager
         $user->password = password_hash(uuid(), PASSWORD_DEFAULT);
         $user->username = $username;
         $user->avatar = $info[LoginConfig::getInstance()->ssoAvatarField] ?? Avatar::toBase64(Avatar::svg($username));
+        $user->email = $info['email'] ?? '';
         $dao->insertModel($user);
 
         Logger::info('SSO user created', [

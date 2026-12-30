@@ -74,6 +74,13 @@ class UserModel extends Model
     }
 
     /**
+     * 邮箱；SSO 登录时从 userinfo 的 email 同步
+     *
+     * @var string
+     */
+    public string $email = '';
+
+    /**
      * 获取模型的唯一字段
      *
      * 返回用于标识记录唯一性的字段数组
@@ -93,7 +100,7 @@ class UserModel extends Model
      */
     public function getSchemaVersion(): int
     {
-        return 4;
+        return 5;
     }
 
     /**
@@ -122,7 +129,11 @@ class UserModel extends Model
                 "ALTER TABLE `user` ADD COLUMN `role` TEXT COMMENT '用户角色ID数组';",
                 "UPDATE `user` SET `role` = 1 WHERE id = 1;",
                 "ALTER TABLE `user` DROP COLUMN `permissions`;",
-            ]
+            ],
+
+            "4_5" => [
+                "ALTER TABLE {table} ADD COLUMN `email` VARCHAR(255) DEFAULT ''",
+            ],
         ];
     }
 

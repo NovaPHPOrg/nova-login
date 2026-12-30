@@ -12,7 +12,13 @@ window.pageOnLoad = function () {
                 return false;
             }
 
+            const $save = $('#save');
+            if ($save.prop('loading')) {
+                return false;
+            }
+            $save.prop('loading', true);
             $.request.postForm("/login/pwd/save", data, function (ret) {
+                $save.prop('loading', false);
                 if (ret.code !== 200) {
                     $.toaster.error(ret.msg);
                 } else {
@@ -27,6 +33,8 @@ window.pageOnLoad = function () {
                         }, 500);
                     }
                 }
+            }, function () {
+                $save.prop('loading', false);
             });
 
             return false;
