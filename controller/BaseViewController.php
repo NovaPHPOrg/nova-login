@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace nova\plugin\login\controller;
 
 use app\Application;
+use function nova\framework\config;
 use nova\framework\core\Logger;
 use nova\framework\event\EventManager;
 use nova\framework\http\Response;
@@ -106,6 +107,8 @@ abstract class BaseViewController extends Controller
 
     protected function initData(): array
     {
-        return [];
+        return [
+            'defaultColor' => (string)(config('ui.default_color') ?? ''),
+        ];
     }
 }

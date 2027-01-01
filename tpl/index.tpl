@@ -207,7 +207,7 @@
         <mdui-dropdown>
             <mdui-fab icon="settings" slot="trigger"></mdui-fab>
             <mdui-menu>
-                <theme-switcher class="mb-2"></theme-switcher>
+                <theme-switcher class="mb-2"{if isset($defaultColor) && $defaultColor != ''} default-color="{$defaultColor}"{/if}></theme-switcher>
                 <lang-switcher></lang-switcher>
             </mdui-menu>
         </mdui-dropdown>

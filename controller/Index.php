@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace nova\plugin\login\controller;
 
+use function nova\framework\config;
 use nova\framework\core\Context;
 use nova\framework\core\Logger;
 use nova\framework\http\Response;
@@ -41,7 +42,10 @@ class Index extends Controller
         $view = new ViewResponse();
         $view->init(
             '',
-            ['title' => LoginConfig::getInstance()->systemName ?? "管理后台"],
+            [
+                'title' => LoginConfig::getInstance()->systemName ?? "管理后台",
+                'defaultColor' => (string)(config('ui.default_color') ?? ''),
+            ],
             '{',
             '}',
             ROOT_PATH . DS . 'nova' . DS . 'plugin' . DS . 'login' . DS . 'tpl' . DS
