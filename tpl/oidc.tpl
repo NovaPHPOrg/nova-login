@@ -12,16 +12,16 @@
 
 <div id="container" class="container p-4">
     <div class="row col-space16">
-        <div class="col-xs-12 title-large center-vertical mb-4">
+        <div class="col-xs12 title-large center-vertical mb-4">
             <mdui-icon name="badge" class="refresh mr-2"></mdui-icon>
             <span>统一身份认证（OIDC）</span>
         </div>
 
-        <div class="col-xs-12">
+        <div class="col-xs12">
             <form class="row col-space16" id="form_oidc">
-                <div class="col-xs-12 headline-small mb-2">基础设置</div>
+                <div class="col-xs12 headline-small mb-2">基础设置</div>
 
-                <div class="col-xs-12">
+                <div class="col-xs12">
                     <mdui-search-input
                         label="系统名称"
                         name="systemName"
@@ -31,7 +31,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="允许同时登录数"
                         name="allowedLoginCount"
@@ -42,7 +42,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="登录成功回调"
                         name="loginCallback"
@@ -52,7 +52,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="退出确认页跳转"
                         name="logoutRedirect"
@@ -61,19 +61,19 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 headline-small mt-4 mb-2">SSO 设置</div>
+                <div class="col-xs12 headline-small mt-4 mb-2">SSO 设置</div>
 
-                <div class="col-xs-12 col-md-6 center-vertical">
+                <div class="col-xs12 col-md6 center-vertical">
                     <span class="form-item mr-2">将OIDC作为默认登录服务</span>
                     <mdui-switch name="ssoEnable" value="1"></mdui-switch>
                 </div>
 
-                <div class="col-xs-12 col-md-6 center-vertical">
+                <div class="col-xs12 col-md6 center-vertical">
                     <span class="form-item mr-2">必须系统里面有账户才能登录</span>
                     <mdui-switch name="ssoMustHasAccount" value="1"></mdui-switch>
                 </div>
 
-                <div class="col-xs-12">
+                <div class="col-xs12">
                     <mdui-search-input
                         label="OIDC提供者"
                         name="ssoProviderUrl"
@@ -83,7 +83,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12">
+                <div class="col-xs12">
                     <mdui-search-input
                         label="用户唯一标识字段"
                         name="ssoUserField"
@@ -93,7 +93,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12">
+                <div class="col-xs12">
                     <mdui-search-input
                         label="获取用户信息URL"
                         name="ssoUserInfoUrl"
@@ -103,7 +103,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="用户名称字段"
                         name="ssoDisplayNameField"
@@ -113,7 +113,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="用户头像字段"
                         name="ssoAvatarField"
@@ -123,7 +123,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="客户端ID"
                         name="ssoClientId"
@@ -131,7 +131,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="客户端密钥"
                         name="ssoClientSecret"
@@ -139,7 +139,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 action-buttons">
+                <div class="col-xs12 action-buttons">
                     <mdui-button id="save_oidc" icon="save" type="submit">
                         保存修改
                     </mdui-button>

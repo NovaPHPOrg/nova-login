@@ -12,14 +12,14 @@
 
 <div id="container" class="container p-4">
     <div class="row col-space16">
-        <div class="col-xs-12 title-large center-vertical mb-4">
+        <div class="col-xs12 title-large center-vertical mb-4">
             <mdui-icon name="password" class="refresh mr-2"></mdui-icon>
             <span>密码安全</span>
         </div>
 
-        <div class="col-xs-12">
+        <div class="col-xs12">
             <form class="row col-space16" id="form_pwd">
-                <div class="col-xs-12">
+                <div class="col-xs12">
                     <mdui-search-input
                         label="账号"
                         name="username"
@@ -30,7 +30,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12">
+                <div class="col-xs12">
                     <mdui-search-input
                         label="当前密码"
                         name="current_password"
@@ -40,7 +40,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="新密码"
                         name="new_password"
@@ -49,7 +49,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 col-md-6">
+                <div class="col-xs12 col-md6">
                     <mdui-search-input
                         label="确认新密码"
                         name="confirm_password"
@@ -58,7 +58,7 @@
                     ></mdui-search-input>
                 </div>
 
-                <div class="col-xs-12 action-buttons">
+                <div class="col-xs12 action-buttons">
                     <mdui-button id="save" icon="save" type="submit">
                         保存修改
                     </mdui-button>
