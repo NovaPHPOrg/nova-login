@@ -14,7 +14,7 @@ window.pageOnLoad = function () {
                 field: "time",
                 name: "登录时间",
                 align: "center",
-                width: "120px",
+                width: "150px",
                 formatter: function (value) {
                     return $.formatDateTime(new Date(value * 1000));
                 },
@@ -29,13 +29,13 @@ window.pageOnLoad = function () {
                 field: "device",
                 name: "设备",
                 align: "center",
-                width: "250px",
+                width: "360px",
             },
             {
                 field: "is_current",
                 name: "操作",
                 align: "center",
-                width: 'auto',
+                width: "90px",
                 formatter: function (value, row, index) {
                     if (value) {
                         return '<span class="badge badge-primary">当前会话</span>';
@@ -70,7 +70,7 @@ window.pageOnLoad = function () {
         });
     });
 
-    document.querySelector("#refreshTable").addEventListener("click", function () {
+    $("#refreshTable").on("click", function () {
         table.reload({}, true);
     });
 
