@@ -180,12 +180,14 @@
                     icon="people"
                     name="username"
                     label="账号"
+                    hide-label
                     required>
                 </mdui-search-input>
                 <mdui-search-input
                     icon="lock"
                     name="password"
                     label="密码"
+                    hide-label
                     toggle-password
                     type="password"
                     required>
