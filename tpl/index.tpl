@@ -99,7 +99,7 @@
             letter-spacing: var(--mdui-typescale-headline-small-tracking);
         }
 
-        .login-card mdui-text-field {
+        .login-card mdui-search-input {
             text-align: left;
             margin-bottom: 1rem;
         }
@@ -176,22 +176,20 @@
             <img class="login-logo" src="/static/icons/apple-touch-icon.png?v={$__v}" alt="">
             <h2 class="login-title">{$title}管理后台</h2>
             <form action="#" method="post" id="loginForm">
-                <mdui-text-field
-                    variant="outlined"
+                <mdui-search-input
                     icon="people"
                     name="username"
                     label="账号"
                     required>
-                </mdui-text-field>
-                <mdui-text-field
-                    variant="outlined"
+                </mdui-search-input>
+                <mdui-search-input
                     icon="lock"
                     name="password"
                     label="密码"
                     toggle-password
                     type="password"
                     required>
-                </mdui-text-field>
+                </mdui-search-input>
                 <mdui-button form="loginForm" type="submit" variant="filled" full-width>登录</mdui-button>
             </form>
         </mdui-card>
@@ -222,10 +220,12 @@
     framework/utils/Loading.js,
     framework/utils/Logger.js,
     framework/utils/Loader.js,
+    framework/utils/Timing.js,
     framework/utils/Event.js,
     framework/utils/Toaster.js,
     framework/utils/Form.js,
     framework/utils/Request.js,
+    components/searchInput/SearchInput.js,
     framework/theme/ThemeSwitcher.js,
     framework/language/NodeUtils.js,
     framework/language/TranslateUtils.js,
