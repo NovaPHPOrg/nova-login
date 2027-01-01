@@ -59,7 +59,7 @@
             max-width: 400px;
             padding: 2rem !important;
             background: rgba(var(--mdui-color-surface-container), 0.78) !important;
-            border: 1px solid rgba(var(--mdui-color-outline-variant), 0.6);
+            border: 0;
             border-radius: var(--mdui-shape-corner-extra-large);
             backdrop-filter: blur(16px) saturate(140%);
             -webkit-backdrop-filter: blur(16px) saturate(140%);
