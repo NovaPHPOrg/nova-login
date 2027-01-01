@@ -21,7 +21,7 @@
             <span>个人Token</span>
             <div style="flex-grow: 1"></div>
             <mdui-button icon="add" id="addToken">创建</mdui-button>
-            <mdui-button-icon icon="refresh" id="refreshTable" variant="outlined" class="ml-2"></mdui-button-icon>
+            <mdui-button-icon icon="refresh" id="refreshTable" class="ml-2"></mdui-button-icon>
         </div>
         <div class="col-xs12">
             <div id="dataTable" class="table-card mt-2 w-100"></div>
