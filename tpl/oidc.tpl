@@ -22,47 +22,43 @@
                 <div class="col-xs-12 headline-small mb-2">基础设置</div>
 
                 <div class="col-xs-12">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="系统名称"
                         name="systemName"
                         type="text"
-                        variant="outlined"
                         required
                         helper="显示在登录页面的系统名称"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="允许同时登录数"
                         name="allowedLoginCount"
                         type="number"
-                        variant="outlined"
                         required
                         min="1"
                         helper="同一账号允许同时在线的设备数量"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="登录成功回调"
                         name="loginCallback"
                         type="text"
-                        variant="outlined"
                         required
                         helper="登录成功后默认跳转的页面路径"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="退出确认页跳转"
                         name="logoutRedirect"
                         type="text"
-                        variant="outlined"
                         helper="显示在退出确认页的可选跳转链接，留空则不显示；不会自动跳转"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 headline-small mt-4 mb-2">SSO 设置</div>
@@ -78,76 +74,69 @@
                 </div>
 
                 <div class="col-xs-12">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="OIDC提供者"
                         name="ssoProviderUrl"
                         type="text"
-                        variant="outlined"
                         required
                         helper="类似于https://xx.xx.xx"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="用户唯一标识字段"
                         name="ssoUserField"
                         type="text"
-                        variant="outlined"
                         required
                         helper="SSO返回的用户信息中用于匹配系统账号的字段，默认为username"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="获取用户信息URL"
                         name="ssoUserInfoUrl"
                         type="text"
-                        variant="outlined"
                         required
                         helper="SSO提供的获取用户信息接口路径，默认为/userinfo"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="用户名称字段"
                         name="ssoDisplayNameField"
                         type="text"
-                        variant="outlined"
                         required
                         helper="SSO返回的用户信息中作为显示名称的字段，默认为nickname"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="用户头像字段"
                         name="ssoAvatarField"
                         type="text"
-                        variant="outlined"
                         required
                         helper="SSO返回的用户信息中作为头像URL的字段，默认为avatar_url"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="客户端ID"
                         name="ssoClientId"
                         type="text"
-                        variant="outlined"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="客户端密钥"
                         name="ssoClientSecret"
                         type="password"
-                        variant="outlined"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 action-buttons">

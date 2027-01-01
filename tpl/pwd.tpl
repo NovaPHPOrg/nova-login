@@ -20,46 +20,42 @@
         <div class="col-xs-12">
             <form class="row col-space16" id="form_pwd">
                 <div class="col-xs-12">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="账号"
                         name="username"
                         type="text"
-                        variant="outlined"
                         value=""
                         required
                         helper="请记住你修改后的账号地址，下次使用该账号登录"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="当前密码"
                         name="current_password"
                         type="password"
-                        variant="outlined"
                         required
                         helper="请输入您的当前密码以验证身份"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="新密码"
                         name="new_password"
                         type="password"
-                        variant="outlined"
                         helper="如需要修改密码，请输入新的密码（至少8位）"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 col-md-6">
-                    <mdui-text-field
+                    <mdui-search-input
                         label="确认新密码"
                         name="confirm_password"
                         type="password"
-                        variant="outlined"
                         helper="请再次输入新密码以确保输入正确"
-                    ></mdui-text-field>
+                    ></mdui-search-input>
                 </div>
 
                 <div class="col-xs-12 action-buttons">

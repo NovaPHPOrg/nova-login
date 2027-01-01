@@ -17,8 +17,13 @@
         border-radius: 8px;
     }
 
-    .table-filter input {
+    .table-filter mdui-search-input {
         flex: 1;
+        min-width: 0;
+    }
+
+    .table-filter mdui-search-input .search-input-box {
+        max-width: none;
     }
 </style>
 
@@ -33,7 +38,7 @@
         </div>
         <div class="col-xs12">
             <div class="table-filter">
-                <mdui-text-field label="搜索用户名/显示名称" id="searchInput" variant="outlined" icon="search"></mdui-text-field>
+                <mdui-search-input variant="search-box" clearable label="搜索用户名/显示名称" placeholder="搜索用户名/显示名称" id="searchInput"></mdui-search-input>
             </div>
             <div id="dataTable" class="table-card mt-2 w-100"></div>
         </div>
@@ -41,12 +46,12 @@
 
     <mdui-dialog-form label="用户编辑" id="userDialog">
         <form class="row col-space16">
-            <mdui-text-field name="id" type="hidden"></mdui-text-field>
+            <mdui-search-input name="id" type="hidden"></mdui-search-input>
             <div class="col-md12">
-                <mdui-text-field label="用户名" name="username" variant="outlined" required id="usernameField"></mdui-text-field>
+                <mdui-search-input label="用户名" name="username" required id="usernameField"></mdui-search-input>
             </div>
             <div class="col-md12">
-                <mdui-text-field label="显示名称" name="display_name" variant="outlined" required></mdui-text-field>
+                <mdui-search-input label="显示名称" name="display_name" required></mdui-search-input>
             </div>
             <div class="col-md12">
                 <mdui-select label="角色" name="role" variant="outlined" required id="roleSelect">
@@ -56,7 +61,7 @@
                 </mdui-select>
             </div>
             <div class="col-md12">
-                <mdui-text-field label="密码" name="password" type="password" variant="outlined" helper="留空则保持原密码"></mdui-text-field>
+                <mdui-search-input label="密码" name="password" type="password" toggle-password helper="留空则保持原密码"></mdui-search-input>
             </div>
         </form>
     </mdui-dialog-form>

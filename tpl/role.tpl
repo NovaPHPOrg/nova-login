@@ -32,9 +32,9 @@
 
     <mdui-dialog-form label="角色编辑" id="roleDialog">
         <form class="row col-space16">
-            <mdui-text-field name="id" type="hidden"></mdui-text-field>
+            <mdui-search-input name="id" type="hidden"></mdui-search-input>
             <div class="col-md12">
-                <mdui-text-field label="角色名称" name="name" variant="outlined" required></mdui-text-field>
+                <mdui-search-input label="角色名称" name="name" required></mdui-search-input>
             </div>
             <div class="col-md12">
                 <label class="mdui-textfield">权限列表</label>

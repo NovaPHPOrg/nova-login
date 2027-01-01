@@ -31,10 +31,10 @@
     <mdui-dialog-form label="创建Token" saveName="创建" id="tokenDialog">
         <form id="tokenForm" class="row col-space16">
             <div class="col-md12">
-                <mdui-text-field label="Token名称" name="name" variant="outlined" required helper="例如：部署脚本、API客户端"></mdui-text-field>
+                <mdui-search-input label="Token名称" name="name" required helper="例如：部署脚本、API客户端"></mdui-search-input>
             </div>
             <div class="col-md12">
-                <mdui-text-field label="有效期（天）" name="expires_days" type="number" value="0" min="0" max="3650" variant="outlined" helper="0表示永不过期"></mdui-text-field>
+                <mdui-search-input label="有效期（天）" name="expires_days" type="number" value="0" min="0" max="3650" helper="0表示永不过期"></mdui-search-input>
             </div>
         </form>
     </mdui-dialog-form>

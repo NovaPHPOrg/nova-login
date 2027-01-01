@@ -1,4 +1,5 @@
 window.pageLoadFiles = [
+    'SearchInput',
     'DataTable',
     'Form',
     'DialogForm',
@@ -77,18 +78,13 @@ window.pageOnLoad = function (loading) {
     let dialog = document.querySelector("#userDialog");
     let usernameField = document.querySelector("#usernameField");
 
-    // 筛选输入框联动
-    let searchTimeout = null;
-    const searchInput = document.querySelector("#searchInput");
-    searchInput.addEventListener("input", function (e) {
-        clearTimeout(searchTimeout);
-        searchTimeout = setTimeout(function () {
-            table.reload({ search: e.target.value }, true);
-        }, 500);
-    });
+    const $searchInput = $('#searchInput');
+    const searchLater = $.debounce(function () {
+        table.reload({ search: $searchInput.val() }, true);
+    }, 500);
+    $searchInput.on('change', searchLater);
 
-    // 初始化时设置表格参数为当前搜索值
-    const initialSearch = searchInput.value;
+    const initialSearch = $searchInput.val();
     if (initialSearch) {
         table.reload({ search: initialSearch }, true);
     }
@@ -160,6 +156,7 @@ window.pageOnLoad = function (loading) {
     });
 
     window.pageOnUnLoad = function () {
+        searchLater.cancel();
         table.destroy();
     };
 

@@ -1,4 +1,4 @@
-window.pageLoadFiles = ['DataTable', 'DialogForm', 'Request', 'Toaster', 'Layer'];
+window.pageLoadFiles = ['SearchInput', 'DataTable', 'DialogForm', 'Request', 'Toaster', 'Layer'];
 
 window.pageOnLoad = function () {
     let currentToken = '';
