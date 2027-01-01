@@ -8,7 +8,6 @@ use nova\framework\http\Response;
 use nova\framework\route\Controller;
 use nova\plugin\login\db\Model\UserModel;
 use nova\plugin\login\LoginManager;
-use nova\plugin\login\RolePreview;
 use nova\plugin\login\route\Permission;
 use nova\plugin\login\TokenManager;
 use nova\plugin\tpl\Pjax;
@@ -48,15 +47,6 @@ class BaseAPIController extends Controller
         if ($this->userModel === null) {
             $uri = LoginManager::getInstance()->redirectLogin();
             return Pjax::redirectTo($uri);
-        }
-
-        $this->userModel = clone $this->userModel;
-        $previewError = RolePreview::apply($this->userModel);
-        if ($previewError !== null) {
-            return Response::asJson(['code' => 409, 'msg' => $previewError], 409);
-        }
-        if (RolePreview::deniesRequest($this->userModel, $this->request->getRequestMethod(), $this->request->getPath(), $this->request->getRoute()?->action)) {
-            return Response::asJson(['code' => 403, 'msg' => '角色预览为只读模式，请退出预览后操作'], 403);
         }
 
         if (!Permission::getInstance()->hasPermission($this->userModel)) {

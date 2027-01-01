@@ -10,9 +10,7 @@ use nova\framework\event\EventManager;
 use nova\framework\http\Response;
 use nova\framework\route\Controller;
 use nova\plugin\login\db\Model\UserModel;
-use nova\plugin\login\db\Model\RoleModel;
 use nova\plugin\login\LoginManager;
-use nova\plugin\login\RolePreview;
 use nova\plugin\login\route\Permission;
 use nova\plugin\tpl\Pjax;
 use nova\plugin\tpl\ViewResponse;
@@ -40,19 +38,7 @@ abstract class BaseViewController extends Controller
 
         Logger::debug('Access check', ['userId' => $this->userModel->id, 'username' => $this->userModel->username]);
 
-        $this->userModel = clone $this->userModel;
-        $previewError = RolePreview::apply($this->userModel);
-        if ($previewError !== null) {
-            if ($this->request->isPjax()) {
-                return Pjax::redirectTo('/');
-            }
-            $this->userModel->setPreviewRole(new RoleModel(['name' => '预览角色不可用']));
-        }
-        if (RolePreview::deniesRequest($this->userModel, $this->request->getRequestMethod(), $this->request->getPath(), $this->request->getRoute()?->action)) {
-            return Response::asJson(['code' => 403, 'msg' => '角色预览为只读模式，请退出预览后操作'], 403);
-        }
-
-        if ($previewError === null && !Permission::getInstance()->hasPermission($this->userModel)) {
+        if (!Permission::getInstance()->hasPermission($this->userModel)) {
             Logger::warning('Access denied: no permission', [
                 'userId' => $this->userModel->id,
                 'username' => $this->userModel->username,
@@ -72,23 +58,13 @@ abstract class BaseViewController extends Controller
             'brandName' => Application::SYSTEM_NAME,
             'brandLogo' => '/static/icons/android-chrome-192x192.png',
             'user' => $this->userModel,
-            'menuConfig' => $previewError === null ? $this->getTotalMenu() : [],
+            'menuConfig' => $this->getTotalMenu(),
             'userDisplayName' => $this->userModel->display_name !== ''
                 ? $this->userModel->display_name
                 : $this->userModel->username,
             'userRole' => $this->userModel->role()->name,
-            ...RolePreview::viewData($this->userModel),
-            'rolePreviewError' => $previewError,
             ...$this->initData()
         ]);
-
-        if ($previewError !== null) {
-            return $this->viewResponse->asTpl(ROOT_PATH . DS . 'nova' . DS . 'plugin' . DS . 'tpl' . DS . 'error' . DS . 'error', [
-                'error_title' => '角色预览不可用',
-                'error_message' => $previewError,
-                'error_sub_message' => '请在角色视角弹窗中重新选择角色，或点击退出预览。',
-            ]);
-        }
 
         $data = [
             $this->viewResponse,

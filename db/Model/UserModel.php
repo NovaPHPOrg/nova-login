@@ -63,18 +63,6 @@ class UserModel extends Model
      */
     public array $role = [];
 
-    private ?RoleModel $previewRole = null;
-
-    public function setPreviewRole(RoleModel $role): void
-    {
-        $this->previewRole = $role;
-    }
-
-    public function isRolePreview(): bool
-    {
-        return $this->previewRole !== null;
-    }
-
     /**
      * 邮箱；SSO 登录时从 userinfo 的 email 同步
      *
@@ -195,17 +183,9 @@ class UserModel extends Model
     }
 
     /**
-     * 当前生效角色。预览时返回被预览的角色，否则合并用户全部角色。
-     */
-    public function role(): RoleModel
-    {
-        return $this->previewRole ?? $this->realRole();
-    }
-
-    /**
      * 合并用户全部角色。名称和权限都从这里取，调用方不用再区分单角色。
      */
-    public function realRole(): RoleModel
+    public function role(): RoleModel
     {
         $merged = new RoleModel();
         $names = [];
