@@ -32,14 +32,18 @@ window.pageOnLoad = function (loading) {
                     align: "center",
                 },
                 {
-                    field: "role_name",
+                    field: "role_names",
                     name: "角色",
                     align: "center",
-                    formatter: function (value, row, index) {
-                        if (!value) {
+                    formatter: function (value) {
+                        if (!value || !value.length) {
                             return '<span class="badge badge-error">无角色</span>';
                         }
-                        return '<span class="badge badge-primary">' + value + '</span>';
+                        let html = '';
+                        value.forEach(function (name) {
+                            html += '<span class="badge badge-primary mr-1">' + $.escapeHtml(name) + '</span>';
+                        });
+                        return html;
                     },
                 },
                 {
@@ -90,7 +94,7 @@ window.pageOnLoad = function (loading) {
     }
 
     // 刷新表格
-    document.querySelector("#refreshTable").addEventListener("click", function () {
+    $("#refreshTable").on("click", function () {
         table.reload({}, true);
     });
 
@@ -143,7 +147,7 @@ window.pageOnLoad = function (loading) {
     });
 
     // 新建用户
-    document.querySelector("#addUser").addEventListener("click", function () {
+    $("#addUser").on("click", function () {
         dialog.setValue({});
         usernameField.removeAttribute("disabled");
         usernameField.removeAttribute("readonly");

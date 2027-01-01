@@ -37,24 +37,18 @@ class Role extends BaseAPIController
         $result = RoleDao::getInstance()->getAll(null, $conditions, $page, $pageSize);
 
         $permissions = Permission::getInstance()->permissions();
-
-        // dump($permissions, $result);
-
-        // 转换权限列表为显示名称
-        foreach ($result['data'] as &$item) {
-
-            $array = $item->toArray();
-            $array['permissions_display']  = array_map(function ($perm) use ($permissions) {
-                return $permissions[$perm] ?? $perm;
-            }, $item->permissions);
-
-            $array['permissions']  = $item->permissions;
-
-            $item = $array;
+        $rows = [];
+        foreach ($result['data'] as $item) {
+            $row = $item->toArray(false);
+            $row['permissions_display'] = array_map(
+                static fn ($perm) => $permissions[$perm] ?? $perm,
+                $item->permissions
+            );
+            $rows[] = $row;
         }
         return Response::asJson([
             'code' => 200,
-            'data' => $result['data'],
+            'data' => $rows,
             'count' => $result['total'],
         ]);
     }

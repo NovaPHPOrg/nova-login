@@ -7,6 +7,8 @@ namespace nova\plugin\login\db\Model;
 use nova\plugin\login\db\Dao\RoleDao;
 use nova\plugin\orm\object\Model;
 
+use function nova\framework\config;
+
 /**
  * 用户模型类
  *
@@ -55,11 +57,11 @@ class UserModel extends Model
     public string $avatar = '';
 
     /**
-     * 用户角色ID
+     * 用户角色 ID 列表
      *
-     * @var int
+     * @var list<int>
      */
-    public int $role = 0;
+    public array $role = [];
 
     /**
      * 邮箱；SSO 登录时从 userinfo 的 email 同步
@@ -88,7 +90,7 @@ class UserModel extends Model
      */
     public function getSchemaVersion(): int
     {
-        return 5;
+        return 6;
     }
 
     /**
@@ -122,20 +124,113 @@ class UserModel extends Model
             "4_5" => [
                 "ALTER TABLE {table} ADD COLUMN `email` VARCHAR(255) DEFAULT ''",
             ],
+
+            "5_6" => $this->roleArrayUpgradeSql(),
         ];
     }
 
+    public function onParseType(string $key, mixed &$val, mixed $demo): bool
+    {
+        if ($key !== 'role') {
+            return parent::onParseType($key, $val, $demo);
+        }
+        parent::onParseType($key, $val, $demo);
+        $val = self::roleIds($val);
+        return true;
+    }
+
     /**
-     * 获取用户角色信息
+     * 旧库里的 role 可能是单个整数，也可能已经是序列化数组。
      *
-     * @return RoleModel 角色模型对象
+     * @return list<int>
+     */
+    public static function roleIds(mixed $raw): array
+    {
+        if (is_string($raw)) {
+            $raw = trim($raw);
+            if ($raw === '' || $raw === '0') {
+                return [];
+            }
+            if (is_numeric($raw)) {
+                $raw = [(int)$raw];
+            } else {
+                $model = new self();
+                if (!$model->is_serialized($raw)) {
+                    return [];
+                }
+                $decoded = unserialize($raw, ['allowed_classes' => false]);
+                $raw = is_array($decoded) ? $decoded : [];
+            }
+        } elseif (is_int($raw) || is_float($raw)) {
+            $raw = [(int)$raw];
+        }
+
+        if (!is_array($raw)) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($raw as $item) {
+            if (!is_numeric($item)) {
+                continue;
+            }
+            $id = (int)$item;
+            if ($id > 0) {
+                $ids[$id] = $id;
+            }
+        }
+        return array_values($ids);
+    }
+
+    /**
+     * 合并用户全部角色。名称和权限都从这里取，调用方不用再区分单角色。
      */
     public function role(): RoleModel
     {
-        $role = RoleDao::getInstance()->id($this->role);
-        if (empty($role)) {
-            return new RoleModel();
+        $merged = new RoleModel();
+        $names = [];
+        $permissions = [];
+        foreach ($this->role as $id) {
+            $role = RoleDao::getInstance()->id((int)$id);
+            if ($role === null) {
+                continue;
+            }
+            $names[] = $role->name;
+            foreach ($role->permissions as $permission) {
+                $permissions[$permission] = true;
+            }
         }
-        return $role;
+        if ($names !== []) {
+            $merged->name = implode('、', $names);
+        }
+        $merged->permissions = array_keys($permissions);
+        return $merged;
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function roleArrayUpgradeSql(): array
+    {
+        $type = (string)(config('db.type') ?? 'sqlite');
+        if ($type === 'mysql') {
+            return [
+                "ALTER TABLE {table} MODIFY `role` LONGTEXT NULL",
+                "UPDATE {table} SET `role` = CONCAT('a:1:{i:0;i:', `role`, ';}') WHERE `role` REGEXP '^[1-9][0-9]*$'",
+                "UPDATE {table} SET `role` = 'a:0:{}' WHERE `role` IS NULL OR `role` = '' OR `role` = '0'",
+            ];
+        }
+        if ($type === 'postgresql') {
+            return [
+                'ALTER TABLE {table} ALTER COLUMN `role` TYPE TEXT USING `role`::TEXT',
+                "UPDATE {table} SET `role` = 'a:1:{i:0;i:' || `role` || ';}' WHERE `role` ~ '^[1-9][0-9]*$'",
+                "UPDATE {table} SET `role` = 'a:0:{}' WHERE `role` IS NULL OR `role` = '' OR `role` = '0'",
+            ];
+        }
+        return [
+            "UPDATE {table} SET `role` = 'a:1:{i:0;i:' || CAST(`role` AS INTEGER) || ';}' WHERE typeof(`role`) IN ('integer', 'real') AND CAST(`role` AS INTEGER) > 0",
+            "UPDATE {table} SET `role` = 'a:1:{i:0;i:' || `role` || ';}' WHERE typeof(`role`) = 'text' AND `role` GLOB '[1-9]*' AND `role` NOT GLOB '*[^0-9]*'",
+            "UPDATE {table} SET `role` = 'a:0:{}' WHERE `role` IS NULL OR `role` = '' OR `role` = 0 OR `role` = '0'",
+        ];
     }
 }

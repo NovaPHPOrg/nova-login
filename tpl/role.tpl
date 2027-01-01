@@ -7,13 +7,6 @@
     mdui-card {
         width: 100%;
     }
-
-    .permission-group {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 8px;
-    }
 </style>
 
 <div id="container" class="container p-4">
@@ -23,7 +16,7 @@
             <span>角色管理</span>
             <div style="flex-grow: 1"></div>
             <mdui-button icon="add" id="addRole">创建</mdui-button>
-            <mdui-button-icon icon="refresh" id="refreshTable" variant="outlined" class="ml-2"></mdui-button-icon>
+            <mdui-button-icon icon="refresh" id="refreshTable" class="ml-2"></mdui-button-icon>
         </div>
         <div class="col-xs12">
             <div id="dataTable" class="table-card mt-2 w-100"></div>
@@ -37,12 +30,11 @@
                 <mdui-search-input label="角色名称" name="name" required></mdui-search-input>
             </div>
             <div class="col-md12">
-                <label class="mdui-textfield">权限列表</label>
-                <div class="permission-group">
+                <mdui-search-input label="权限" name="permissions" multiple>
                     {foreach $permissions as $key => $label}
-                        <mdui-checkbox name="permissions[]" value="{$key}">{$label}</mdui-checkbox>
+                        <button type="button" value="{$key}">{$label}</button>
                     {/foreach}
-                </div>
+                </mdui-search-input>
             </div>
         </form>
     </mdui-dialog-form>

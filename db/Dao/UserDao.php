@@ -37,7 +37,7 @@ class UserDao extends Dao
         $rand_passwd = bin2hex(random_bytes(8)); // 生成16字符的随机密码
         $user->password = password_hash($rand_passwd, PASSWORD_DEFAULT);
         $user->username = "admin";
-        $user->role = 1;
+        $user->role = [1];
         $user->id = 1;
 
         $this->insertModel($user);
@@ -94,8 +94,13 @@ class UserDao extends Dao
      */
     public function countByRole(int $role_id): int
     {
-        return $this->select()
-            ->count(['role' => $role_id]);
+        $count = 0;
+        foreach ($this->select('role')->commit(object: false) as $row) {
+            if (in_array($role_id, UserModel::roleIds($row['role'] ?? null), true)) {
+                $count++;
+            }
+        }
+        return $count;
     }
 
     /**

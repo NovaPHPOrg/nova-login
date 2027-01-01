@@ -34,7 +34,7 @@
             <span>用户管理</span>
             <div style="flex-grow: 1"></div>
             <mdui-button icon="add" id="addUser">创建</mdui-button>
-            <mdui-button-icon icon="refresh" id="refreshTable" variant="outlined" class="ml-2"></mdui-button-icon>
+            <mdui-button-icon icon="refresh" id="refreshTable" class="ml-2"></mdui-button-icon>
         </div>
         <div class="col-xs12">
             <div class="table-filter">
@@ -54,11 +54,11 @@
                 <mdui-search-input label="显示名称" name="display_name" required></mdui-search-input>
             </div>
             <div class="col-md12">
-                <mdui-select label="角色" name="role" variant="outlined" required id="roleSelect">
+                <mdui-search-input label="角色" name="role" multiple required>
                     {foreach $roles as $role}
-                        <mdui-menu-item value="{$role->id}">{$role->name}</mdui-menu-item>
+                        <button type="button" value="{$role->id}">{$role->name}</button>
                     {/foreach}
-                </mdui-select>
+                </mdui-search-input>
             </div>
             <div class="col-md12">
                 <mdui-search-input label="密码" name="password" type="password" toggle-password helper="留空则保持原密码"></mdui-search-input>

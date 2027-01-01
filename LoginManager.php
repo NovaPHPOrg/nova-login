@@ -74,13 +74,11 @@ class LoginManager extends StaticRegister
         $this->post('/login/user/kick', $this->map('user', 'kick'));
         $this->post('/login/user/update', $this->map('user', 'update'));
         $this->post('/login/user/remove', $this->map('user', 'remove'));
-        $this->get('/login/user/{id}', $this->map('user', 'view'));
 
         // 角色列表
         $this->get('/login/role/list', $this->map('role', 'list'));
         $this->post('/login/role/update', $this->map('role', 'update'));
         $this->post('/login/role/remove', $this->map('role', 'remove'));
-        $this->get('/login/role/{id}', $this->map('role', 'view'));
     }
 
     /**

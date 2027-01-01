@@ -43,10 +43,19 @@ class User extends BaseAPIController
 
         $result = UserDao::getInstance()->getAll(null, $conditions, $page, $pageSize, 'id', false);
         $rows = $result['data'];
+        $roles = RoleDao::getInstance()->getRoleMap();
 
         foreach ($rows as &$row) {
-            $role = RoleDao::getInstance()->id(intval($row['role']));
-            $row['role_name'] = $role?->name;
+            $ids = UserModel::roleIds($row['role'] ?? null);
+            $names = [];
+            foreach ($ids as $id) {
+                if (isset($roles[$id])) {
+                    $names[] = $roles[$id]->name;
+                }
+            }
+            $row['role'] = array_map('strval', $ids);
+            $row['role_names'] = $names;
+            $row['role_name'] = implode('、', $names);
         }
 
         return Response::asJson([
@@ -74,7 +83,7 @@ class User extends BaseAPIController
             $model->display_name = $this->request->post('display_name', '');
 
             if ($model->id !== 1) {
-                $model->role = (int)$this->request->post('role', 0);
+                $model->role = $this->existingRoleIds($this->request->post('role', []));
             }
 
             $pwd = $this->request->post('password', '');
@@ -83,7 +92,9 @@ class User extends BaseAPIController
             }
             $dao->updateModel($model);
         } else {
-            $model = new UserModel($this->request->post());
+            $post = $this->request->post();
+            $model = new UserModel($post);
+            $model->role = $this->existingRoleIds($post['role'] ?? []);
             $model->password = password_hash($model->password, PASSWORD_DEFAULT);
             $model->id = $dao->insertModel($model);
         }
@@ -118,6 +129,21 @@ class User extends BaseAPIController
         PersonalTokenDao::getInstance()->revokeByUserId($id);
 
         return Response::asJson(['code' => 200, 'msg' => '删除成功']);
+    }
+
+    /**
+     * @return list<int>
+     */
+    private function existingRoleIds(mixed $raw): array
+    {
+        $roles = RoleDao::getInstance()->getRoleMap();
+        $ids = [];
+        foreach (UserModel::roleIds($raw) as $id) {
+            if (isset($roles[$id])) {
+                $ids[] = $id;
+            }
+        }
+        return $ids;
     }
 
     public function records(): Response
